@@ -95,6 +95,12 @@ Zespół Wsparcia
 ##### Kryteria akceptacji
 *  Test procesu odbywa się w pełni automatycznie (bez potrzeby ręcznej interwencji) od momentu uruchomienia procesu wdrożenia do dostarczenia zmiany na środowisko.
 
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół DevOps
+
+##### Jak możemy to zweryfikować?
+Zespół pokazuje wdrożenie na betę lub prod przy użyciu narzędzia np. Octopus, bez  konieczności logowania np. na zdalny pulpit
+
 _**Komentarz:** Wyjątek stanowią: a) wdrażanie pracuj.pl, b) wyłączanie czujek w [`CheckMK`](https://checkmk.k2.pl) podczas wdrażania, c) wgrywanie certyfikatów przy pierwszym wdrożeniu na host dla usług odpytywanych przez aplikację mobilną, które wymagają pewnych manualnych interwencji._
 
 ***
@@ -113,6 +119,14 @@ _**Komentarz:** Wyjątek stanowią: a) wdrażanie pracuj.pl, b) wyłączanie czu
 *  _`Zespół`_ potwierdza, że konfiguracja `deploymentu` wdraża przynajmniej dwie instancje usług.
 *  System działa przy uruchomionych przynajmniej dwóch instancjach.
 *  `Consul` (dla usług rejestrowanych w `Consulu`) wskazuje przynajmniej dwa adresy instancji występujących pod tą samą nazwą usługi.
+
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Architektów lub Managerowie Programistów.
+
+##### Jak możemy to zweryfikować?
+* Sprawdzenie konfiguracji deploymentu.
+* Testy systemu z działającymi przynajmniej dwiema instancjami.
+* Sprawdzenie listy usług w Consulu (dla usług rejestrowanych w Consulu).
 
 _**Komentarz:** Do `best practice` warto dodać informacje o tym jakie `custom checki` definiować w `Consulu`._
 
@@ -133,6 +147,18 @@ _**Komentarz:** Do `best practice` warto dodać informacje o tym jakie `custom c
 *  System działa przy wyłączonej jednej instancji usługi.
 * `Consul` (dla usług rejestrowanych w `Consulu`) wskazuje przynajmniej dwa adresy instancji występujących pod ta samą nazwą usługi.*
 
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Wsparcia
+
+##### Jak możemy to zweryfikować?
+* Sprawdzenie konfiguracji deploymentu.
+* Test symulujący awarię/wyłączenie jednej instancji usługi.
+* Sprawdzenie listy usług w Consulu (dla usług rejestrowanych w Consulu).
+* Min. tydzień przed planowanym deployem mail do zespołu wsparcia (team.mightandmagic@pracuj.pl) z linkiem  lub nazwą projektu w Octopusie.
+
+##### Ile czasu zajmuje weryfikacja?
+Ok. 5 dni roboczych
+
 ***
 
 #### 8. Hosty i ich zasoby typu zużycie procesora, zajętość pamięci, zajętość dysku, stan podstawowych procesów są administrowane i monitorowane przez K2.
@@ -146,6 +172,13 @@ _**Komentarz:** Do `best practice` warto dodać informacje o tym jakie `custom c
 ##### Kryteria akceptacji
 *  Czujki na [`CheckMK`](https://checkmk.k2.pl) prezentują stan zasobów hosta.
 *  `Product owner` potwierdza z _`Zespołem Devops`_, że host został przekazany do administracji do K2.
+
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół DevOps
+
+##### Jak możemy to zweryfikować?
+* Sprawdzenie odpowiednich czujek na CheckMK.
+* Min. tydzień przed planowanym deployem mail do devops@pracuj.pl z nazwą hosta i listą podstawowych procesów które powinny być monitorowane.
 
 _**Komentarz:** W `best practice` warto umieścić potrzebę definiowania polityki retencji dla plików z logami oraz aktualizowanie procedury czyszczenia dysku dla K2._
 
@@ -163,6 +196,16 @@ _**Komentarz:** W `best practice` warto umieścić potrzebę definiowania polity
 ##### Kryteria akceptacji
 *  W kodzie jak i w konfiguracji nie znaleziono protokołu `HTTPS` w adresach usług.
 
+### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Wsparcia, Managerowie Programistów.
+
+##### Jak możemy to zweryfikować?
+* Sprawdzenie adresów usług w kodzie i konfiguracji systemu.
+* Weryfikacja bindingów HTTP, czy są ograniczone do prywatnego interfejsu sieciowego.
+
+##### Ile czasu zajmuje weryfikacja?
+5 dni roboczych
+
 ***
 
 #### 10. Systemy do komunikacji po `http` wykorzystują adresy dostarczone przez `Consula` lub `HaProxy`. Systemy nie używają wpisów w plikach `hosts` do rozwiązywania adresów.
@@ -175,7 +218,17 @@ _**Komentarz:** W `best practice` warto umieścić potrzebę definiowania polity
 *  Sprawdzenie w kodzie i konfiguracji, czy nie ma adresów do hostów lub adresów IP.
 
 ##### Kryteria akceptacji
-*  Zespół potwierdził, że tak jest.*
+*  Zespół potwierdził, że tak jest.
+
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Wsparcia, Architekci, Managerowie Programistów.
+
+##### Jak możemy to zweryfikować?
+Uruchomienie usługi nie wymaga modyfikacji pliku hosts.
+Sprawdzenie w kodzie i konfiguracji, czy nie ma adresów do hostów lub adresów IP.
+
+##### Ile czasu zajmuje weryfikacja?
+1 dzień roboczy
 
 ***
 
@@ -202,6 +255,16 @@ _**Komentarz:** W `best practice` warto umieścić potrzebę definiowania polity
 
 ##### Kryteria akceptacji
 *  Zmiana poświadczeń nie zajęła więcej niż wskazana wyżej ilość minut, nie wymagała przebudowania źródeł.
+
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Wsparcia
+
+##### Jak możemy to zweryfikować?
+Dla każdej nowej aplikacji zmieniamy poświadczenia po miesiącu czasu od jej uruchomienia na produkcji.
+Przed deployem deklaracja zespołu, po miesiącu od pierwszego deploya wymiana poświadczeń. 
+
+##### Ile czasu zajmuje weryfikacja?
+2h robocze
 
 ***
 
