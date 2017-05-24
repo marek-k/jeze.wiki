@@ -279,6 +279,15 @@ Przed deployem deklaracja zespołu, po miesiącu od pierwszego deploya wymiana p
 ##### Kryteria akceptacji
 *  Wyłączenie usługi spowoduje zapalenie czujki w `CheckMK`
 
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Wsparcia, Architektów, Zespół DevOps
+
+##### Jak możemy to zweryfikować?
+Zatrzymujemy usługę/ pulę, pojawia się alert w CheckMk.
+
+##### Ile czasu zajmuje weryfikacja?
+2h robocze
+
 ***
 
 #### 14. Żaden z komponentów (`WebApi`, `Consumer`) nie może działać w kontekście konta użytkownika. Powinien działać w kontekście systemowego użytkownika.
@@ -291,6 +300,15 @@ Przed deployem deklaracja zespołu, po miesiącu od pierwszego deploya wymiana p
 
 ##### Kryteria akceptacji
 *  Zespół potwierdza, że tak jest.
+
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Architektów
+
+##### Jak możemy to zweryfikować?
+Sprawdzenie konfiguracji deploymentu.
+
+##### Ile czasu zajmuje weryfikacja?
+2h robocze
 
 ***
 
@@ -305,8 +323,26 @@ Przed deployem deklaracja zespołu, po miesiącu od pierwszego deploya wymiana p
 ##### Kryteria akceptacji
 *  _`Zespół`_ oraz _`Zespół Wsparcia`_ potwierdza, że system ma dedykowanego użytkownika.
 
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Wsparcia
+
+##### Jak możemy to zweryfikować?
+Weryfikacja użytkowników w bazie danych.
+
+##### Ile czasu zajmuje weryfikacja?
+ok 4h robocze
+
 ***
 
 #### 16. Aplikacja najpóźniej przed pierwszym wdrożeniem lub w razie fundamentalnych zmian jest zweryfikowana pod kątem architektury, procesu `deploymentu`, bezpieczeństwa, integracji z `Heimdallrem`, `Consulem`, `RabbitMQ`, `Prometheus-em`, itp., oraz w/w wymagań przez Architektów, Zespół Wsparcia lub osoby przez nie wyznaczone.
+
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Weryfikacji dokonuje Zespół Architektów
+
+##### Jak możemy to zweryfikować?
+Nie później niż 2 tygodnie przed planowanym deployem powino odbyć się spotkanie zespołu Scrumowego (Devs + PO + SM) z Architektami (Kamil Piechociak, Krzysiek Staruch, Piotr Marczewski) na którym zostanie zaplanowany przebieg proces weryfikacji dla oddawanego systemu
+
+##### Ile czasu zajmuje weryfikacja?
+do 10 dni roboczych
 
 _**Komentarz:** Potrzebne jest ustalenie jak ten proces ma wyglądać. Nie musi to być jakiś jeden moment na etapie realizacji projektu, może być rozciągnięty w czasie. Jak taki proces powinien wyglądać, żeby np. osoby angażowane nie stały się wąskim gardłem dla wdrożenia projektu. Pomysł Kamila, żeby stworzyć `check listę`._
