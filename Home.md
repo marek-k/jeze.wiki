@@ -51,6 +51,12 @@ _**Komentarz:** Trzeba ustalić, która instancja `RabbitMQ` ma być dedykowana 
 ##### Kryteria akceptacji
 *  _`Zespół`_ potwierdził, że konfiguracja jest właściwa.
 
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Architektów
+
+##### Jak możemy to zweryfikować?
+Sprawdzenie konfiguracji biblioteki Juno (EventStream) w kodzie aplikacji.
+
 ***
 
 #### 4. System używa wspólnego mechanizmu uwierzytelniania i autoryzacji – `Heimdallr`. Jeżeli system wymaga autoryzacji, to jest ona oparta na `claim'ach`. W wyjątkowych sytuacjach dopuszczalny jest brak uwierzytelniania.
@@ -66,6 +72,16 @@ _**Komentarz:** Trzeba ustalić, która instancja `RabbitMQ` ma być dedykowana 
 ##### Kryteria akceptacji
 *  _`Zespół wsparcia`_ potwierdził poprawność tej konfiguracji.
 
+##### Kogo poprosić o pomoc w razie wątpliwości?
+Zespół Wsparcia
+
+##### Jak możemy to zweryfikować?
+* Sprawdzenie w konfiguracji deploymentu adresu do Heimdallr&#39;a.
+* Dla nowego systemu sprawdzenie w konfiguracji Heimdallr&#39;a, czy został skonfigurowany nowy klient.
+* Weryfikacja w kodzie aplikacji, czy nie ma autoryzacji opartej na scope&#39;ach.
+* Min. tydzień przed planowanym deployem mail do zespołu wsparcia (team.mightandmagic@pracuj.pl) z linkiem do repo w których ta konfiguracja i użycie Heimdallra się znajduje
+##### Ile czasu zajmuje weryfikacja?
+5 dni roboczych
 ***
 
 #### 5. Proces budowania i `deploymentu` jest w pełni automatyczny w oparciu o [`TeamCity`](https://teamcity.pracuj.pl), [`Octopus`](https://octopus2.pracuj.pl), `Jenkins` i nie wymaga ręcznych akcji ani nie wymaga dostępu (np. logowanie się poprzez `RDP` czy `ssh`) do środowiska produkcyjnego.
