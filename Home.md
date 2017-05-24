@@ -8,9 +8,9 @@
 
 ##### Kryteria akceptacji
 -  Logi z systemu pojawiają się w rezultatach wyszukiwania logów w [`Kibanie`](https://kibana.pracuj.pl) lub na dashboardzie.
-#### Kogo poprosić o pomoc w razie wątpliwości?
+##### Kogo poprosić o pomoc w razie wątpliwości?
 - Kibaną administruje zespół DevOps (devops@pracuj.pl)
-#### Jak możemy to zweryfikować?
+##### Jak możemy to zweryfikować?
 - Logi w Kibanie powinny być dostępne w trakcie testów na środowisku BETA. Zespół może pokazać np. na Review sprintu logi w zakładce discovery w Kibanie
 
 ***
@@ -26,14 +26,14 @@
 ##### Kryteria akceptacji
 *  _`Zespół wsparcia`_ potwierdził poprawność tej konfiguracji.
 
-#### Kogo poprosić o pomoc w razie wątpliwości?
+##### Kogo poprosić o pomoc w razie wątpliwości?
 Zespół wsparcia
 
-#### Jak możemy to zweryfikować?
+##### Jak możemy to zweryfikować?
 * Sprawdzenie w Octopus konfiguracji deploymentu dla danego systemu (aplikacji) wykonana przez Zespół Wsparcia.
 * Min tydzień przed planowanym deployem mail do zespołu wsparcia (team.mightandmagic@pracuj.pl) z linkiem lub nazwą projektu w octopusie.
 
-#### Ile czasu zajmuje weryfikacja?
+##### Ile czasu zajmuje weryfikacja?
 Ok. 5 dni roboczych
 
 _**Komentarz:** Trzeba ustalić, która instancja `RabbitMQ` ma być dedykowana dla środowiska `DEV`._
